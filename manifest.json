@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "UI Front Fighter",
+  "version": "1.0.0",
+  "description": "A Chrome extension to visualize CSS spacing (margin, padding, gap) on web pages.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Spacing Inspector"
+  },
+  "commands": {
+    "toggle-inspector": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "Toggle spacing inspector"
+    },
+    "mode-margin": {
+      "suggested_key": {
+        "default": "Alt+Shift+2"
+      },
+      "description": "Show margin only"
+    },
+    "mode-padding": {
+      "suggested_key": {
+        "default": "Alt+Shift+3"
+      },
+      "description": "Show padding only"
+    },
+    "mode-gap": {
+      "suggested_key": {
+        "default": "Alt+Shift+4"
+      },
+      "description": "Show gap only"
+    }
+  }
+}

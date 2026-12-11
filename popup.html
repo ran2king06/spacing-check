@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spacing Inspector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 12px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      width: 220px;
+      padding: 12px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cba6f7;
+    }
+
+    /* Toggle button */
+    #btn-toggle {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      background: #313244;
+      color: #cdd6f4;
+    }
+
+    #btn-toggle.active {
+      background: #a6e3a1;
+      color: #1e1e2e;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: #313244;
+      margin: 10px 0;
+    }
+
+    /* Mode label */
+    .section-label {
+      font-size: 10px;
+      color: #6c7086;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    /* Mode buttons */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .mode-grid button {
+      padding: 6px 4px;
+      border-radius: 5px;
+      border: 1.5px solid #313244;
+      background: #181825;
+      color: #a6adc8;
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mode-grid button .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .mode-grid button.active {
+      border-color: #cba6f7;
+      background: #2a2a3e;
+      color: #cdd6f4;
+    }
+
+    .mode-grid button:hover:not(.active) {
+      background: #24243e;
+      color: #cdd6f4;
+    }
+
+    /* Shortcut hint */
+    .shortcuts {
+      margin-top: 10px;
+      font-size: 9px;
+      color: #45475a;
+      line-height: 1.8;
+    }
+
+    kbd {
+      background: #313244;
+      color: #a6adc8;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 9px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+      <rect x="1" y="1" width="14" height="14" rx="2" stroke="#cba6f7" stroke-width="1.5"/>
+      <rect x="3" y="3" width="4" height="4" fill="#f6b26b" opacity="0.8"/>
+      <rect x="9" y="3" width="4" height="4" fill="#93c47d" opacity="0.8"/>
+      <rect x="3" y="9" width="4" height="4" fill="#6495ed" opacity="0.8"/>
+    </svg>
+    <h1>Spacing Inspector</h1>
+  </header>
+
+  <button id="btn-toggle">OFF</button>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Display mode</div>
+  <div class="mode-grid">
+    <button data-mode="all" class="active">
+      <span class="dot" style="background: linear-gradient(135deg, #f6b26b 50%, #93c47d 50%)"></span>
+      All
+    </button>
+    <button data-mode="margin">
+      <span class="dot" style="background: rgba(246,178,107,0.9)"></span>
+      Margin
+    </button>
+    <button data-mode="padding">
+      <span class="dot" style="background: rgba(147,196,125,0.9)"></span>
+      Padding
+    </button>
+    <button data-mode="gap">
+      <span class="dot" style="background: rgba(100,149,237,0.9)"></span>
+      Gap
+    </button>
+  </div>
+
+  <div class="shortcuts">
+    <kbd>Alt+Shift+G</kbd> toggle<br>
+    <kbd>Alt+Shift+1</kbd> all &nbsp;
+    <kbd>2</kbd> margin &nbsp;
+    <kbd>3</kbd> padding &nbsp;
+    <kbd>4</kbd> gap
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
